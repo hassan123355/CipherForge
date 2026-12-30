@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CipherForge - CSC312 Computer Security and Cryptography</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="rail" aria-label="Algorithms">
+  <a class="brand" href="#top">
+    <span class="brand-mark"><span class="brand-glyph">CR7</span><span class="brand-name">Cipher<br>Forge</span></span>
+    <span class="brand-sub">CSC312 &middot; final project</span>
+  </a>
+  <div class="nav" id="nav">
+    <div class="nav-label">Stations</div>
+    <button class="nav-item" data-go="caesar"><span class="nav-code">CA</span>Caesar</button>
+    <button class="nav-item" data-go="playfair"><span class="nav-code">PF</span>Playfair</button>
+    <button class="nav-item" data-go="hill"><span class="nav-code">HI</span>Hill</button>
+    <button class="nav-item" data-go="des"><span class="nav-code">DE</span>DES</button>
+    <button class="nav-item" data-go="rsa"><span class="nav-code">RS</span>RSA</button>
+    <button class="nav-item" data-go="aes"><span class="nav-code">AE</span>AES</button>
+    <button class="nav-item" data-go="hash"><span class="nav-code">HS</span>Hashing</button>
+  </div>
+  <div class="rail-foot">
+    <div><b>7</b> algorithms</div>
+    <div><b>0</b> network calls</div>
+    
+  </div>
+</nav>
+
+<main>
+  <div class="topbar">
+    <div class="topbar-lead">
+      <button class="back-btn" type="button" data-go="home" aria-label="Back to all ciphers" aria-keyshortcuts="Escape">
+        <span class="back-ico" aria-hidden="true">&larr;</span><span class="back-txt">Back</span><kbd class="back-kbd" aria-hidden="true">Esc</kbd>
+      </button>
+      <div class="topbar-l"><span>Computer Security &amp; Cryptography</span><span>&middot;</span><span>Faculty of Computers &amp; Information</span></div>
+    </div>
+    <div class="topbar-r"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch color theme"><span aria-hidden="true">◐</span><span class="theme-label">Light mode</span></button></div>
+  </div>
+
+  <div class="wrap" id="top">
+    <section class="hero" id="hero">
+      <div class="hero-copy">
+        <div class="kicker">CSC312 &middot; final project &middot; 15 marks</div>
+        <h1><span class="l1">Cipher</span><span class="l2">Forge</span></h1>
+        <p class="hero-lede">Explore classic and modern cryptography through interactive encryption, decryption and live results.</p>
+        <div class="hero-meta">
+          <span class="chip">7 algorithms</span>
+          <span class="chip">offline &middot; no libraries</span>
+        </div>
+</div>
+      <div class="emblem cyber-emblem" aria-hidden="true">
+        <svg viewBox="0 0 400 400" role="img">
+          <defs>
+            <linearGradient id="shieldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#22d3ee"/>
+              <stop offset="55%" stop-color="#8b9cff"/>
+              <stop offset="100%" stop-color="#c084fc"/>
+            </linearGradient>
+            <radialGradient id="shieldGlow">
+              <stop offset="0%" stop-color="#8b9cff" stop-opacity=".28"/>
+              <stop offset="100%" stop-color="#8b9cff" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="cyberGlow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <circle cx="200" cy="200" r="176" fill="url(#shieldGlow)" stroke="#8b9cff" stroke-opacity=".16" stroke-dasharray="3 10"/>
+          <circle cx="200" cy="200" r="145" fill="none" stroke="#22d3ee" stroke-opacity=".22" stroke-width="1.5"/>
+          <path d="M200 58 L302 98 V184 C302 252 259 305 200 338 C141 305 98 252 98 184 V98 Z"
+                class="shield" fill="#101a35" fill-opacity=".82" stroke="url(#shieldStroke)" stroke-width="5" filter="url(#cyberGlow)"/>
+          <path d="M200 82 L280 113 V183 C280 237 247 279 200 308 C153 279 120 237 120 183 V113 Z"
+                fill="none" stroke="#8b9cff" stroke-opacity=".42" stroke-width="1.5"/>
+          <g fill="none" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M200 117 V145 M200 255 V283 M145 200 H171 M229 200 H255"/>
+            <path d="M160 160 L179 179 M221 221 L240 240 M240 160 L221 179 M179 221 L160 240"/>
+          </g>
+          <g fill="#22d3ee">
+            <circle cx="200" cy="117" r="5"/><circle cx="200" cy="283" r="5"/>
+            <circle cx="145" cy="200" r="5"/><circle cx="255" cy="200" r="5"/>
+            <circle cx="160" cy="160" r="4"/><circle cx="240" cy="160" r="4"/>
+            <circle cx="160" cy="240" r="4"/><circle cx="240" cy="240" r="4"/>
+          </g>
+          <circle class="shield" cx="200" cy="200" r="47" fill="#101a35" stroke="#c1caff" stroke-width="2.5"/>
+<text class="cr7" x="200" y="213" text-anchor="middle" font-family="Arial,sans-serif" font-size="38" font-weight="900" fill="#fff">CR7</text>
+          <g fill="#8b9cff">
+            <circle cx="200" cy="30" r="3"/><circle cx="370" cy="200" r="3"/>
+            <circle cx="200" cy="370" r="3"/><circle cx="30" cy="200" r="3"/>
+          </g>
+          <g stroke="#8b9cff" stroke-opacity=".28" stroke-width="1.5" fill="none">
+            <path d="M200 30 V55 M370 200 H345 M200 370 V345 M30 200 H55"/>
+            <path d="M75 75 L105 105 M325 75 L295 105 M75 325 L105 295 M325 325 L295 295"/>
+          </g>
+        </svg>
+        <div class="emblem-cap top">CYBER SECURITY</div>
+        <div class="emblem-cap bottom">PROTECT · ENCRYPT · VERIFY</div>
+      </div>
+    </section>
+
+    <section class="division" id="division" aria-labelledby="division-h">
+      <div class="section-head">
+        <h2 id="division-h">Team &amp; task allocation</h2>
+        <span>3 team members · 6 assigned topics</span>
+      </div>
+      <div class="own-grid">
+        <article class="own">
+          <div class="own-top"><span class="own-no">Member 01</span><span class="own-id">4241286</span></div>
+          <h3 class="own-name">Ahmed Khaled Kamal</h3>
+          <div class="own-algs">
+            <a class="alg" href="#rsa" data-go="rsa"><span class="alg-code">RS</span><span class="alg-name">RSA</span><span class="alg-arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="alg" href="#hash" data-go="hash"><span class="alg-code">HS</span><span class="alg-name">Hashing</span><span class="alg-arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="alg" href="#caesar" data-go="caesar"><span class="alg-code">CA</span><span class="alg-name">Caesar</span><span class="alg-arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="own">
+          <div class="own-top"><span class="own-no">Member 02</span><span class="own-id">4241309</span></div>
+          <h3 class="own-name">Hassan Saber Merzek</h3>
+          <div class="own-algs">
+            <a class="alg" href="#hill" data-go="hill"><span class="alg-code">HI</span><span class="alg-name">Hill</span><span class="alg-arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="alg" href="#des" data-go="des"><span class="alg-code">DE</span><span class="alg-name">DES</span><span class="alg-arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="alg" href="#caesar" data-go="caesar"><span class="alg-code">CA</span><span class="alg-name">Caesar</span><span class="alg-arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+        <article class="own">
+          <div class="own-top"><span class="own-no">Member 03</span><span class="own-id">4241297</span></div>
+          <h3 class="own-name">Sayed Hussein Sayed</h3>
+          <div class="own-algs">
+            <a class="alg" href="#aes" data-go="aes"><span class="alg-code">AE</span><span class="alg-name">AES</span><span class="alg-arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="alg" href="#playfair" data-go="playfair"><span class="alg-code">PF</span><span class="alg-name">Playfair</span><span class="alg-arrow" aria-hidden="true">&rarr;</span></a>
+            <a class="alg" href="#caesar" data-go="caesar"><span class="alg-code">CA</span><span class="alg-name">Caesar</span><span class="alg-arrow" aria-hidden="true">&rarr;</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="allocation-note">Caesar Cipher is included in the responsibilities of all three team members.</p>
+    </section>
+
+    <div class="section-head" id="specimens">
+      <h2>Algorithms</h2>
+      <span>pick one, or press 1&ndash;7</span>
+    </div>
+    <div class="cards">
+      <button class="card" data-go="caesar"><span class="card-top"><span>01 &middot; substitution</span><span class="card-code">CA</span></span><h3>Caesar</h3><p>One shift, 25 keys, and a table you can read at a glance.</p><span class="card-rule"><span>c. 58 BC</span><span class="card-arrow">&rarr;</span></span></button>
+      <button class="card" data-go="playfair"><span class="card-top"><span>02 &middot; digraph</span><span class="card-code">PF</span></span><h3>Playfair</h3><p>Letters pair up inside a 5&times;5 key square. Rows, columns, rectangles.</p><span class="card-rule"><span>1854</span><span class="card-arrow">&rarr;</span></span></button>
+      <button class="card" data-go="hill"><span class="card-top"><span>03 &middot; linear algebra</span><span class="card-code">HI</span></span><h3>Hill</h3><p>A matrix multiplies the block, mod 26. Decryption needs an inverse.</p><span class="card-rule"><span>1929</span><span class="card-arrow">&rarr;</span></span></button>
+      <button class="card" data-go="des"><span class="card-top"><span>04 &middot; block cipher</span><span class="card-code">DE</span></span><h3>DES</h3><p>16 Feistel rounds, 16 subkeys, eight S-boxes doing the real work.</p><span class="card-rule"><span>1977</span><span class="card-arrow">&rarr;</span></span></button>
+      <button class="card" data-go="rsa"><span class="card-top"><span>05 &middot; public key</span><span class="card-code">RS</span></span><h3>RSA</h3><p>Two primes, one public exponent, one private one. Modular arithmetic.</p><span class="card-rule"><span>1977</span><span class="card-arrow">&rarr;</span></span></button>
+      <button class="card" data-go="aes"><span class="card-top"><span>06 &middot; block cipher</span><span class="card-code">AE</span></span><h3>AES</h3><p>Bytes in a 4&times;4 state, ten rounds of substitution and mixing.</p><span class="card-rule"><span>2001</span><span class="card-arrow">&rarr;</span></span></button>
+      <button class="card" data-go="hash"><span class="card-top"><span>07 &middot; one-way</span><span class="card-code">HS</span></span><h3>Hashing</h3><p>Pick SHA-1, SHA-256, SHA-512 or MD5 and hash any message.</p><span class="card-rule"><span>1989&ndash;2001</span><span class="card-arrow">&rarr;</span></span></button>
+    </div>
+    
+
+<div class="signal">
+      <div class="signal-head"><span>live tape</span><b id="tape-alg">Caesar</b></div>
+      <div class="signal-body">
+        <div class="sig"><div class="sig-k">plain</div><div class="sig-v" id="tape-in">ATTACK AT DAWN</div></div>
+        <div class="sig"><div class="sig-k">key</div><div class="sig-v dim" id="tape-key">&nbsp;</div></div>
+        <div class="sig"><div class="sig-k">cipher</div><div class="sig-v cipher" id="tape-out"></div></div>
+        <div class="sig"><div class="sig-k">time</div><div class="sig-v dim" id="tape-time"></div></div>
+      </div>
+    </div>
+
+    <section class="station" id="st-caesar" hidden>
+  <div class="st-head">
+    <div class="st-eyebrow"><span class="st-num">01</span><span class="st-cat">Substitution</span><span>c. 58 BC</span><span>key space: 25</span></div>
+    <h2>Caesar Cipher</h2>
+    <p class="st-lede">Every letter slides the same distance down the alphabet. Non-letters pass through untouched, so the shape of the message survives. Twenty-five useful keys is nothing to a machine.</p>
+    <div class="eqbar"><span class="eq"><b>ENCRYPT</b> C = (P + k) mod 26</span><span class="eq"><b>DECRYPT</b> P = (C &minus; k) mod 26</span></div>
+  </div>
+  <div class="bench">
+    <div class="controls">
+      <div class="ctl"><div class="lbl">Plaintext <i>letters only are shifted</i></div><textarea id="ca-text" spellcheck="false"></textarea></div>
+      <div class="ctl"><div class="row">
+        <div><div class="lbl">Shift k</div><input type="number" id="ca-shift" min="0" max="25" step="1"></div>
+        <div><div class="lbl">Direction</div><div class="seg" data-seg="ca-dir"><button data-val="enc" aria-pressed="true">Encrypt</button><button data-val="dec" aria-pressed="false">Decrypt</button></div></div>
+      </div></div>
+      <div class="actions"><button class="btn" data-run="caesar">Run cipher</button><button class="btn ghost small" data-example="caesar">Load example</button></div>
+      <div class="out-block"><div class="out-label"><span>Output</span><button class="btn ghost small" data-copy="ca-out">Copy</button></div><div class="out" id="ca-out">&mdash;</div></div>
+      <div class="err-note" id="ca-err"></div>
+      <p class="hint">Weakness: 25 keys is a one-second brute force, and letter frequency breaks it by hand.</p>
+    </div>
+    <div class="trace" id="ca-trace"></div>
+  </div>
+</section>
+
+<section class="station" id="st-playfair" hidden>
+  <div class="st-head">
+    <div class="st-eyebrow"><span class="st-num">02</span><span class="st-cat">Digraph substitution</span><span>1854</span><span>key: a word or phrase</span></div>
+    <h2>Playfair Cipher</h2>
+    <p class="st-lede">Letters are encrypted in pairs inside a 5&times;5 key square built from a keyword. J folds into I, double letters get split with a filler, and each pair moves by one rule: same row, same column, or rectangle.</p>
+    <div class="eqbar"><span class="eq"><b>ENCRYPT</b> same row &rarr; shift right &middot; same column &rarr; shift down &middot; else swap the corners</span><span class="eq"><b>DECRYPT</b> the same moves backwards: shift left, shift up, swap the corners</span></div>
+  </div>
+  <div class="bench">
+    <div class="controls">
+      <div class="ctl"><div class="lbl">Plaintext <i>J becomes I, spaces dropped</i></div><textarea id="pf-text" spellcheck="false"></textarea></div>
+      <div class="ctl"><div class="lbl">Key word</div><input type="text" id="pf-key" spellcheck="false"></div>
+      <div class="ctl"><div class="row">
+        <div><div class="lbl">Filler</div><input type="text" id="pf-filler" value="X" maxlength="1"></div>
+        <div><div class="lbl">Direction</div><div class="seg" data-seg="pf-dir"><button data-val="enc" aria-pressed="true">Encrypt</button><button data-val="dec" aria-pressed="false">Decrypt</button></div></div>
+      </div></div>
+      <div class="actions"><button class="btn" data-run="playfair">Run cipher</button><button class="btn ghost small" data-example="playfair">Load example</button></div>
+      <div class="out-block"><div class="out-label"><span>Output</span><button class="btn ghost small" data-copy="pf-out">Copy</button></div><div class="out" id="pf-out">&mdash;</div></div>
+      <div class="err-note" id="pf-err"></div>
+      <p class="hint">Stronger than Caesar: 600+ digraphs to attack. Broken by the fact that pairs of plaintext letters still keep their statistics.</p>
+    </div>
+    <div class="trace" id="pf-trace"></div>
+  </div>
+</section>
+
+<section class="station" id="st-hill" hidden>
+  <div class="st-head">
+    <div class="st-eyebrow"><span class="st-num">03</span><span class="st-cat">Linear algebra</span><span>1929</span><span>key: an invertible matrix mod 26</span></div>
+    <h2>Hill Cipher</h2>
+    <p class="st-lede">The key is a matrix. A block of letters becomes a vector, the matrix multiplies it, and the result is taken mod 26. It was the first cipher to mix every letter of a block into every output letter, which flattens single-letter frequencies.</p>
+    <div class="eqbar"><span class="eq"><b>ENCRYPT</b> C = K &middot; P mod 26</span><span class="eq"><b>DECRYPT</b> P = K<sup>&minus;1</sup> &middot; C mod 26</span></div>
+  </div>
+  <div class="bench">
+    <div class="controls">
+      <div class="ctl"><div class="lbl">Plaintext <i>letters A-Z only</i></div><textarea id="hi-text" spellcheck="false"></textarea></div>
+      <div class="ctl"><div class="lbl">Matrix size</div><div class="seg" data-seg="hi-size"><button data-val="2" aria-pressed="true">2 &times; 2</button><button data-val="3" aria-pressed="false">3 &times; 3</button></div></div>
+      <div class="ctl"><div class="lbl">Key matrix <i>must be invertible mod 26</i></div>
+        <div id="hi-matrix" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+          <input type="number" id="hi-m00" min="0" max="25"><input type="number" id="hi-m01" min="0" max="25"><input type="number" id="hi-m02" min="0" max="25" hidden>
+          <input type="number" id="hi-m10" min="0" max="25"><input type="number" id="hi-m11" min="0" max="25"><input type="number" id="hi-m12" min="0" max="25" hidden>
+          <input type="number" id="hi-m20" min="0" max="25" hidden><input type="number" id="hi-m21" min="0" max="25" hidden><input type="number" id="hi-m22" min="0" max="25" hidden>
+        </div>
+      </div>
+      <div class="ctl"><div class="lbl">Direction</div><div class="seg" data-seg="hi-dir"><button data-val="enc" aria-pressed="true">Encrypt</button><button data-val="dec" aria-pressed="false">Decrypt</button></div></div>
+      <div class="actions"><button class="btn" data-run="hill">Run cipher</button><button class="btn ghost small" data-example="hill">Load example</button></div>
+      <div class="out-block"><div class="out-label"><span>Output</span><button class="btn ghost small" data-copy="hi-out">Copy</button></div><div class="out" id="hi-out">&mdash;</div></div>
+      <div class="err-note" id="hi-err"></div>
+      <p class="hint">Weakness: it is linear. A known plaintext/ciphertext pair is a system of linear equations, so the key falls out of 2 or 3 blocks.</p>
+    </div>
+    <div class="trace" id="hi-trace"></div>
+  </div>
+</section>
+
+<section class="station" id="st-des" hidden>
+  <div class="st-head">
+    <div class="st-eyebrow"><span class="st-num">04</span><span class="st-cat">Block cipher</span><span>1977</span><span>64-bit block &middot; 56-bit key</span></div>
+    <h2>DES</h2>
+    <p class="st-lede">Sixteen Feistel rounds over a 64-bit block. The key schedule turns 64 key bits into 16 subkeys of 48, and every round runs the right half through expansion, key mixing, eight S-boxes and a permutation before XORing into the left half.</p>
+    <div class="eqbar"><span class="eq"><b>ENCRYPT</b> L<sub>i</sub> = R<sub>i&minus;1</sub> , R<sub>i</sub> = L<sub>i&minus;1</sub> &oplus; F(R<sub>i&minus;1</sub>, K<sub>i</sub>)</span><span class="eq"><b>DECRYPT</b> the same 16 rounds with the subkeys reversed: K<sub>16</sub> &hellip; K<sub>1</sub></span></div>
+  </div>
+  <div class="bench">
+    <div class="controls">
+      <div class="ctl"><div class="lbl"><span id="de-text-lbl">Plaintext</span> <i id="de-text-hint">UTF-8, padded with PKCS#7</i></div><textarea id="de-text" spellcheck="false"></textarea></div>
+      <div class="ctl"><div class="lbl">Key <i>8 characters, or 16 hex digits</i></div><input type="text" id="de-key" spellcheck="false"></div>
+      <div class="ctl"><div class="lbl">Direction</div><div class="seg" data-seg="de-dir"><button data-val="enc" aria-pressed="true">Encrypt</button><button data-val="dec" aria-pressed="false">Decrypt</button></div></div>
+      <div class="actions"><button class="btn" data-run="des">Run cipher</button><button class="btn ghost small" data-example="des">Example</button><button class="btn ghost small" data-roundtrip="des">Round trip</button></div>
+      <div class="out-block"><div class="out-label"><span>Output</span><button class="btn ghost small" data-copy="de-out">Copy</button></div><div class="out" id="de-out">&mdash;</div></div>
+      <div class="err-note" id="de-err"></div>
+      <p class="hint">56-bit key: a dedicated machine in 1998 broke it in 56 hours. It survives today only inside Triple-DES.</p>
+    </div>
+    <div class="trace" id="de-trace"></div>
+  </div>
+</section>
+
+<section class="station" id="st-rsa" hidden>
+  <div class="st-head">
+    <div class="st-eyebrow"><span class="st-num">05</span><span class="st-cat">Public key</span><span>1977</span><span>security rests on factoring</span></div>
+    <h2>RSA</h2>
+    <p class="st-lede">Give it two primes. It builds the modulus n, counts phi(n), picks a valid public exponent e and derives the private exponent d with the extended Euclidean algorithm. Then you give it a message m to encrypt, or a ciphertext c to decrypt.</p>
+    <div class="eqbar"><span class="eq"><b>ENCRYPT</b> c = m<sup>e</sup> mod n</span><span class="eq"><b>DECRYPT</b> m = c<sup>d</sup> mod n</span></div>
+  </div>
+  <div class="bench">
+    <div class="controls">
+      <div class="ctl"><div class="row">
+        <div><div class="lbl">Prime p</div><input type="text" id="rs-p" spellcheck="false"></div>
+        <div><div class="lbl">Prime q</div><input type="text" id="rs-q" spellcheck="false"></div>
+      </div></div>
+      <div class="ctl"><div class="lbl">Derived key <i>updates as you type</i></div><div class="keybox" id="rs-keybox"></div><div class="kb-hint">e is the smallest exponent above 1 that is coprime with &phi;(n), so the arithmetic stays readable by hand. Real systems use a large public exponent such as 65537.</div></div>
+      <div class="ctl"><div class="lbl">Message m <i>whole number, m &lt; n</i></div><input type="text" id="rs-m" spellcheck="false"></div>
+      <div class="ctl"><div class="lbl">Ciphertext c <i>whole number, c &lt; n</i></div><input type="text" id="rs-c" placeholder="filled in when you encrypt" spellcheck="false"></div>
+      <div class="actions"><button class="btn" data-run="rsa-enc">Encrypt m</button><button class="btn" data-run="rsa-dec">Decrypt c</button><button class="btn ghost small" data-example="rsa">Worked example</button></div>
+      <div class="ctl" style="margin-top:12px"><div class="lbl">Presets</div><div class="seg" data-seg="rs-preset"><button data-val="small" aria-pressed="true">61 &middot; 53</button><button data-val="big" aria-pressed="false">7-digit primes</button></div></div>
+      <div class="out-block"><div class="out-label"><span>Output</span><button class="btn ghost small" data-copy="rs-out">Copy</button></div><div class="out" id="rs-out">&mdash;</div></div>
+      <div class="err-note" id="rs-err"></div>
+      <p class="hint">Textbook RSA on integers: real systems pad the message (OAEP) and split it into blocks smaller than n.</p>
+    </div>
+    <div class="trace" id="rs-trace"></div>
+  </div>
+</section>
+
+<section class="station" id="st-aes" hidden>
+  <div class="st-head">
+    <div class="st-eyebrow"><span class="st-num">06</span><span class="st-cat">Block cipher</span><span>2001</span><span>128-bit block &middot; 128/192/256-bit key</span></div>
+    <h2>AES</h2>
+    <p class="st-lede">The 16 input bytes become a 4&times;4 state. Each round substitutes every byte through the S-box, shifts rows, mixes columns in GF(2<sup>8</sup>), and XORs a round key. Ten rounds for a 128-bit key, fourteen for 256.</p>
+    <div class="eqbar"><span class="eq"><b>ENCRYPT</b> s &larr; MixColumns(ShiftRows(SubBytes(s))) &oplus; K<sub>r</sub></span><span class="eq"><b>DECRYPT</b> s &larr; InvSubBytes(InvShiftRows(InvMixColumns(s &oplus; K<sub>r</sub>)))</span></div>
+  </div>
+  <div class="bench">
+    <div class="controls">
+      <div class="ctl"><div class="lbl"><span id="ae-text-lbl">Plaintext</span> <i id="ae-text-hint">UTF-8, padded with PKCS#7</i></div><textarea id="ae-text" spellcheck="false"></textarea></div>
+      <div class="ctl"><div class="lbl">Key <i>16/24/32 chars, or 32/48/64 hex</i></div><input type="text" id="ae-key" spellcheck="false"></div>
+      <div class="ctl"><div class="lbl">Direction</div><div class="seg" data-seg="ae-dir"><button data-val="enc" aria-pressed="true">Encrypt</button><button data-val="dec" aria-pressed="false">Decrypt</button></div></div>
+      <div class="actions"><button class="btn" data-run="aes">Run cipher</button><button class="btn ghost small" data-example="aes">Example</button><button class="btn ghost small" data-roundtrip="aes">Round trip</button></div>
+      <div class="out-block"><div class="out-label"><span>Output</span><button class="btn ghost small" data-copy="ae-out">Copy</button></div><div class="out" id="ae-out">&mdash;</div></div>
+      <div class="err-note" id="ae-err"></div>
+      <p class="hint">The round trace below is the real thing: every state after every step, so you can follow one byte from input to ciphertext.</p>
+    </div>
+    <div class="trace" id="ae-trace"></div>
+  </div>
+</section>
+
+<section class="station" id="st-hash" hidden>
+  <div class="st-head">
+    <div class="st-eyebrow"><span class="st-num">07</span><span class="st-cat">One-way function</span><span>1989&ndash;2001</span><span>fixed output, any input</span></div>
+    <h2>Hashing</h2>
+    <p class="st-lede">A hash takes any message and returns a fixed-length fingerprint. Change one bit of the input and roughly half the output bits change, which is what makes it useful for integrity and for storing passwords.</p>
+    <div class="eqbar"><span class="eq"><b>ENCRYPT</b> H<sub>i</sub> = H<sub>i&minus;1</sub> + C(M<sub>i</sub>, H<sub>i&minus;1</sub>)</span><span class="eq"><b>DECRYPT</b> none &mdash; a hash runs one way only</span></div>
+  </div>
+  <div class="bench">
+    <div class="controls">
+      <div class="ctl"><div class="lbl">Message</div><textarea id="hs-text" spellcheck="false"></textarea></div>
+      <div class="ctl"><div class="lbl">Algorithm</div><select id="hs-alg" aria-label="Hash algorithm"><option value="sha1">SHA-1</option><option value="sha256" selected>SHA-256</option><option value="sha512">SHA-512</option><option value="md5">MD5</option></select></div>
+      <div class="actions"><button class="btn" data-run="hash">Hash it</button><button class="btn ghost small" data-example="hash">Example</button></div>
+      <div class="out-block"><div class="out-label"><span>Digest</span><button class="btn ghost small" data-copy="hs-out">Copy</button></div><div class="out" id="hs-out">&mdash;</div></div>
+      <div class="err-note" id="hs-err"></div>
+      <p class="hint">MD5 and SHA-1 are here to be compared, not used: both have practical collisions.</p>
+    </div>
+    <div class="trace" id="hs-trace"></div>
+  </div>
+</section>
+
+
+    <div class="foot">
+      <span>CSC312 &middot; Computer Security and Cryptography &middot; final project</span>
+      <span>works with the network off</span>
+    </div>
+  </div>
+</main>
+<script src="js/algorithms/helpers.js"></script>
+<script src="js/algorithms/caesar.js"></script>
+<script src="js/algorithms/playfair.js"></script>
+<script src="js/algorithms/hill.js"></script>
+<script src="js/algorithms/des.js"></script>
+<script src="js/algorithms/aes.js"></script>
+<script src="js/algorithms/rsa.js"></script>
+<script src="js/algorithms/hashing.js"></script>
+<script src="js/algorithms/exports.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/sidebar.js"></script>
+</body>
+</html>
